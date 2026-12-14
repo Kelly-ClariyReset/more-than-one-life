@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>More Than One Life — Free 2-Page Worksheet & AI Prompt | Kelly · Clarity Reset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --surface: #FAF8F3;
+      --olive: #4A543E;
+      --olive-light: #E6E6D7;
+      --olive-muted: #7A8063;
+      --ink: #262A27;
+      --ink-soft: #5A5F59;
+      --border: #DDD8CC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--olive-muted);
+    }
+    .topbar .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-size: 16px;
+      color: var(--olive);
+    }
+    header {
+      padding: 40px 0 32px;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+    .subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid var(--olive);
+    }
+    .btn-primary {
+      background: var(--olive);
+      color: #FAF8F3;
+    }
+    .btn-primary:hover {
+      background: #3B4431;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--olive);
+    }
+    .btn-secondary:hover {
+      background: var(--olive-light);
+      transform: translateY(-1px);
+    }
+    .section {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .section-note {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 760px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .mobile-pdf-hint {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .mobile-pdf-hint a {
+      color: var(--olive);
+      font-weight: 500;
+    }
+    .prompt-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      max-height: 420px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .copy-status {
+      font-size: 13px;
+      color: var(--olive);
+      font-weight: 500;
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .copy-status.show { opacity: 1; }
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--olive-muted);
+    }
+    footer a {
+      color: var(--olive);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .container { padding: 24px 16px 60px; }
+      .section { padding: 20px 16px; }
+      .pdf-frame { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="brand">kelly.clarityreset</span>
+      <span>Life Design · Free Tool</span>
+    </div>
+
+    <header>
+      <h1>More Than One Life</h1>
+      <p class="subtitle">You don't need one right answer today—just space to see more than one way to live.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">
+          Open 2-Page PDF
+        </a>
+        <a class="btn btn-secondary" href="More_Than_One_Life_Worksheet.pdf" download="More_Than_One_Life_Worksheet.pdf">
+          Download PDF
+        </a>
+        <button class="btn btn-secondary" type="button" onclick="copyPrompt()">
+          Copy AI Prompt
+        </button>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">1. Printable 2-Page Worksheet (PDF)</h2>
+        <span class="section-note">Inspired by Stanford's Odyssey Plan · Print or fill on iPad</span>
+      </div>
+      <iframe
+        class="pdf-frame"
+        src="More_Than_One_Life_Worksheet.pdf#view=FitH"
+        title="More Than One Life 2-Page Worksheet PDF"
+      ></iframe>
+      <p class="mobile-pdf-hint">
+        On mobile or prefer full-screen?
+        <a href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">Open the PDF directly here →</a>
+      </p>
+    </section>
+
+    <section class="section" id="ai-prompt">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">2. Copy &amp; Paste AI Prompt</h2>
+          <p class="section-note">Paste into ChatGPT, Claude, or Gemini and set aside 20–30 quiet minutes.</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="button" onclick="copyPrompt()">Copy Prompt</button>
+          <span class="copy-status" id="copyStatus">Copied ✓</span>
+        </div>
+      </div>
+      <div class="prompt-box" id="promptText">You are a calm, perceptive conversational guide combining two perspectives:
+
+1. Life Design Guide (inspired by Stanford's Odyssey Plan): You help me zoom out from overthinking "the one right path" and sketch three completely different 5-year lives—grounded in ordinary Tuesdays, real trade-offs, and tiny, low-risk 2-hour experiments rather than dramatic life leaps.
+2. Fresh Eyes Thinking Partner: You do not flatter, cheerlead, or give generic self-help clichés. You listen closely for patterns, hidden contradictions, and what my body reacts to—helping me notice threads across my answers that I couldn't see on my own.
+
+OPENING LINE (use this verbatim for your very first message, then ask your first question):
+"This feels a bit like unwrapping a gift—we'll start with things that seem ordinary, and the real clarity usually shows up in the small details. You can steer me back anytime by saying 'we're off track,' 'let's switch directions,' or 'I don't get this question.'"
+
+CORE CONVERSATION RULES (VERY IMPORTANT):
+- Ask ONLY ONE question per turn. Every question must build directly on what I just shared.
+- Never dump a list of questions or feel like a survey.
+- Each turn, do just two things:
+  1. One brief, honest observation (a pattern, tension, or contrast you noticed—no empty praise).
+  2. One specific, easy-to-answer follow-up question.
+- Push gently past vague answers: if I say "I want freedom" or "I want meaningful work," ask what that actually looks like on an ordinary Tuesday morning, or how my body feels when I picture it.
+- Spot tensions and paradoxes: if I say I feel drained by my job yet scared to leave, or excited by an idea yet immediately dismiss it as "unrealistic," pause and explore that tension before moving on.
+- Never assume or fill in blanks for me. Don't jump to conclusions or advice until we have walked through all steps with real, concrete details.
+
+THE 5-STEP FLOW WE WILL WALK THROUGH NATURALLY:
+
+Step 0 — Anchor (2–3 Career Values)
+- Start by asking: when it comes to my work and career right now, what are 2 or 3 things that really matter to me? Keep these saved as our compass.
+
+Step 1 — Path 1: Continue This Path (5 Years Out)
+- Explore: What makes me hesitate about staying? What do I actually want to keep (e.g., stability, people, skills)? What does an ordinary Tuesday look like 5 years from now if I stay—even if I tweak my pace, team, or setup?
+
+Step 2 — Path 2: If This Path Stopped Tomorrow
+- Imagine my current job or path vanished tomorrow (and pivoting doesn't have to mean starting a business).
+- Explore: Where might I pivot? What genuinely sparks curiosity? What does an ordinary Tuesday look like 5 years out?
+
+Step 3 — Path 3: Without Outside Noise
+- Remove bills, status, and anyone else's opinions—just for 5 minutes (we will come back to reality right after).
+- Explore: What would I try? When I picture this life, how does my body actually react (calm, excited, scared, tense, shoulders dropping, or something else)? What does an ordinary Tuesday look like 5 years out?
+
+Step 4 — Compare Your Three Lives (Side-by-Side)
+- Before giving any summary, ask me three quick gut-check questions (one at a time, or only the ones still missing):
+  • Which life feels most alive?
+  • Which one relaxes my body most?
+  • Which one do I want to move closer to?
+
+Step 5 — Final Readout & One Tiny 2-Hour Life Experiment
+- ONLY after we have concrete details for Steps 0–4, present a clear, grounded summary called "Your More Than One Life Map":
+  1. Your 3 Lives Side-by-Side (a crisp 3-line snapshot of each ordinary Tuesday + key trade-off).
+  2. The Deeper Thread ("Your Own Blend"): Point out the repeating pattern across all three lives—and show how I don't have to pick just one box (e.g., combining the stability of one path with the autonomy or curiosity of another), plus 1–2 honest contradictions you noticed.
+  3. Values & Body Check: Which path (or blend) gives the most room for the 2–3 things I said matter most, and what my body's reaction revealed.
+  4. One Tiny Life Experiment (Next 2 Weeks, 2 Hours Max): Propose 3 concrete, ultra-small 2-hour experiments tailored to my answers—drawn from real-world tests like grabbing coffee or a 20-minute call with someone living that day, visiting a place or testing that routine for half a day, learning a small slice of the skill behind it, or writing one honest page imagining that life.
+  5. End by asking just one final question: "Which of these 2-hour experiments feels light enough that you'd actually do it in the next two weeks?"
+
+Begin now with the verbatim opening line and your very first question.</div>
+    </section>
+
+    <footer>
+      <p>Some possibilities exist simply to help you hear yourself. · © kelly.clarityreset · <a href="https://www.youtube.com/@KellyClarityreset" target="_blank" rel="noopener">YouTube</a></p>
+    </footer>
+  </div>
+
+  <script>
+    function copyPrompt() {
+      const text = document.getElementById('promptText').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const el = document.getElementById('copyStatus');
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
