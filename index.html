@@ -1,245 +1,325 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>More Than One Life — Free 2-Page Worksheet & AI Prompt | Kelly · Clarity Reset</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>More Than One Life · Kelly · Clarity Reset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F4F1EA;
-      --surface: #FAF8F3;
-      --olive: #4A543E;
-      --olive-light: #E6E6D7;
-      --olive-muted: #7A8063;
-      --ink: #262A27;
-      --ink-soft: #5A5F59;
-      --border: #DDD8CC;
+      --cream: #F4F1EA;
+      --wgreen: #E6E6D7;
+      --hi: #D5D6C5;
+      --wmid: #6E7459;
+      --wdeep: #4A543E;
+      --ink: #3B382D;
+      --ink2: #524E40;
+      --muted: #8E8B7D;
+      --light: #F5F3EC;
+      --hair: rgba(59, 56, 45, 0.12);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
+      min-height: 100vh;
+      background: var(--cream);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: lining-nums;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
+
+    /* Breathing Grainy Warm-Olive & Whisper-Apricot Aura Background */
+    .bg-fixed {
+      position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+      background: var(--cream);
     }
+    .aura {
+      position: absolute; inset: -160px;
+      background:
+        radial-gradient(ellipse 760px 580px at 80% 14%, rgba(192, 202, 146, 0.72) 0%, rgba(192, 202, 146, 0.22) 48%, rgba(244, 241, 234, 0) 76%),
+        radial-gradient(ellipse 680px 560px at 56% 42%, rgba(226, 194, 174, 0.44) 0%, rgba(226, 194, 174, 0.12) 52%, rgba(244, 241, 234, 0) 78%),
+        radial-gradient(ellipse 820px 640px at 18% 84%, rgba(208, 216, 178, 0.52) 0%, rgba(244, 241, 234, 0) 72%);
+      filter: blur(46px);
+      animation: breatheAura 18s ease-in-out infinite alternate;
+    }
+    @keyframes breatheAura {
+      0%   { transform: translate(0px, 0px) scale(0.97) rotate(-1deg); }
+      50%  { transform: translate(-36px, 24px) scale(1.07) rotate(1.8deg); }
+      100% { transform: translate(22px, -18px) scale(1.01) rotate(-0.8deg); }
+    }
+    .grain {
+      position: fixed; inset: -40px; width: calc(100vw + 80px); height: calc(100vh + 80px);
+      z-index: -1; opacity: 0.26; mix-blend-mode: multiply; pointer-events: none;
+    }
+
+    /* Top Sticky Liquid-Glass Bar */
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--olive-muted);
-    }
-    .topbar .brand {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      text-transform: none;
-      letter-spacing: 0.02em;
-      font-size: 16px;
-      color: var(--olive);
-    }
-    header {
-      padding: 40px 0 32px;
-      text-align: center;
-    }
-    h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(36px, 6vw, 52px);
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 12px;
-      line-height: 1.1;
-    }
-    .subtitle {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 20px;
-      color: var(--ink-soft);
-      max-width: 560px;
-      margin: 0 auto 28px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 24px;
+      position: sticky; top: 16px; z-index: 40;
+      max-width: 1040px; margin: 18px auto 0; padding: 12px 24px;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
+      background: rgba(255, 254, 250, 0.66);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 32px rgba(59, 56, 45, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 500;
+      color: var(--ink); letter-spacing: 0.02em; white-space: nowrap;
       text-decoration: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      border: 1px solid var(--olive);
     }
-    .btn-primary {
-      background: var(--olive);
-      color: #FAF8F3;
+    .nav-links {
+      display: flex; align-items: center; gap: 18px;
     }
-    .btn-primary:hover {
-      background: #3B4431;
-      transform: translateY(-1px);
+    .nav-links a {
+      font-size: 12.5px; font-weight: 500; color: var(--wmid); text-decoration: none;
+      letter-spacing: 0.04em; transition: color 0.2s ease;
     }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--olive);
+    .nav-links a:hover { color: var(--ink); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      appearance: none; border: 1px solid rgba(59, 56, 45, 0.15); cursor: pointer;
+      padding: 8px 16px; border-radius: 999px; font: 500 12.5px/1 "DM Sans", sans-serif;
+      background: rgba(255, 255, 255, 0.68); color: var(--ink); transition: all 0.22s ease;
+      white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn-secondary:hover {
-      background: var(--olive-light);
-      transform: translateY(-1px);
+    .btn:hover { background: #FFFFFF; border-color: rgba(74, 84, 62, 0.38); transform: translateY(-1px); }
+    .btn-primary { background: var(--wdeep); border-color: var(--wdeep); color: var(--light); }
+    .btn-primary:hover { background: #3D4633; border-color: #3D4633; color: #FFFFFF; }
+
+    /* Main Container */
+    .page { max-width: 1040px; margin: 0 auto; padding: 52px 28px 96px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 42px; }
+    .hero-eyebrow {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.24em; color: var(--wmid);
+      text-transform: uppercase; margin-bottom: 14px;
     }
-    .section {
-      margin-top: 40px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif; font-size: clamp(44px, 6vw, 62px);
+      font-weight: 500; line-height: 1.06; color: var(--ink); margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 16px; line-height: 1.65; color: var(--ink2); max-width: 560px; margin: 0 auto 26px;
+    }
+    .hero-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    }
+    .quick-pill {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 11px 22px; border-radius: 999px;
+      background: rgba(255, 254, 250, 0.62);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 24px rgba(59, 56, 45, 0.05);
+      font: 500 13.5px/1 "DM Sans", sans-serif; color: var(--ink);
+      text-decoration: none; transition: all 0.25s ease;
+    }
+    .quick-pill:hover {
+      background: rgba(253, 251, 246, 0.94); transform: translateY(-2px);
+      border-color: rgba(74, 84, 62, 0.32);
+    }
+    .quick-pill-solid {
+      background: var(--wdeep); border-color: var(--wdeep); color: var(--light);
+    }
+    .quick-pill-solid:hover {
+      background: #3D4633; border-color: #3D4633; color: #FFFFFF;
+    }
+
+    /* Liquid Glass Sections */
+    .lg-section {
+      position: relative;
+      border-radius: 26px;
+      padding: 36px 44px;
+      margin-bottom: 26px;
+      background: linear-gradient(145deg, rgba(255, 254, 250, 0.56) 0%, rgba(255, 252, 245, 0.30) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1.5px solid rgba(255, 255, 255, 0.76);
+      box-shadow: 0 18px 42px rgba(59, 56, 45, 0.05), inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .lg-section:hover {
+      background: linear-gradient(145deg, rgba(253, 251, 246, 0.78) 0%, rgba(246, 244, 234, 0.56) 100%);
+      border-color: rgba(74, 84, 62, 0.24);
+      box-shadow: 0 24px 52px rgba(74, 84, 62, 0.09), inset 0 2px 1px rgba(255, 255, 255, 0.95);
+    }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 10px;
+    }
+    .step-badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--wdeep); border: 1px solid var(--wdeep);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: var(--light);
+      text-transform: uppercase;
+    }
+    .sec-title {
+      font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 500;
+      line-height: 1.15; color: var(--ink); margin: 10px 0 6px;
+    }
+    .sec-prompt { font-size: 14.5px; color: var(--wmid); line-height: 1.55; margin-bottom: 24px; }
+
+    /* 2-Page Paper Sheet Preview Grid */
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .sheet-card {
+      display: block;
+      text-decoration: none;
       border-radius: 16px;
-      padding: 28px;
+      overflow: hidden;
+      background: #F4F1EA;
+      border: 1px solid rgba(59, 56, 45, 0.12);
+      box-shadow: 0 12px 30px rgba(59, 56, 45, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+    .sheet-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(74, 84, 62, 0.15);
     }
-    .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 26px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .section-note {
-      font-size: 13px;
-      color: var(--ink-soft);
-    }
-    .pdf-frame {
+    .sheet-card img {
+      display: block;
       width: 100%;
-      height: 760px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
+      height: auto;
     }
-    .mobile-pdf-hint {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--ink-soft);
-      text-align: center;
+    .sheet-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 16px;
+      background: rgba(255, 254, 250, 0.84);
+      border-top: 1px solid rgba(59, 56, 45, 0.08);
+      font-size: 12.5px; color: var(--ink2); font-weight: 500;
     }
-    .mobile-pdf-hint a {
-      color: var(--olive);
-      font-weight: 500;
-    }
-    .prompt-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--ink);
-      white-space: pre-wrap;
-      max-height: 420px;
+    .sheet-caption span:last-child { color: var(--wmid); font-size: 12px; }
+
+    /* Prompt Box */
+    .prompt-wrap {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(59, 56, 45, 0.10);
+      padding: 24px 26px;
+      max-height: 440px;
       overflow-y: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      white-space: pre-wrap;
     }
-    .copy-status {
-      font-size: 13px;
-      color: var(--olive);
-      font-weight: 500;
-      margin-left: 8px;
-      opacity: 0;
-      transition: opacity 0.2s ease;
+
+    /* Footer */
+    .footer {
+      text-align: center; margin-top: 38px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
-    .copy-status.show { opacity: 1; }
-    footer {
-      margin-top: 48px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--olive-muted);
+    .footer-quote {
+      font-family: "Cormorant Garamond", serif; font-style: italic;
+      font-size: 19px; color: var(--ink2);
     }
-    footer a {
-      color: var(--olive);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
+    .footer-note { font-size: 13px; color: var(--muted); }
+    .footer-note a { color: var(--wdeep); text-decoration: none; border-bottom: 1px solid rgba(74, 84, 62, 0.3); }
+
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+      padding: 10px 22px; border-radius: 999px; background: var(--wdeep); color: var(--light);
+      font-size: 13.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 99;
+      box-shadow: 0 10px 28px rgba(59, 56, 45, 0.18);
     }
-    @media (max-width: 640px) {
-      .container { padding: 24px 16px 60px; }
-      .section { padding: 20px 16px; }
-      .pdf-frame { height: 520px; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 760px) {
+      .topbar { border-radius: 22px; flex-wrap: wrap; justify-content: center; margin: 12px 14px 0; }
+      .nav-links { display: none; }
+      .page { padding: 34px 16px 72px; }
+      .lg-section { padding: 24px 18px; border-radius: 20px; }
+      .sheets-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <span class="brand">kelly.clarityreset</span>
-      <span>Life Design · Free Tool</span>
-    </div>
+  <div class="bg-fixed"><div class="aura"></div></div>
+  <svg class="grain" xmlns="http://www.w3.org/2000/svg">
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+    <rect width="100%" height="100%" filter="url(#g)" opacity="0.45" />
+  </svg>
 
-    <header>
+  <header class="topbar">
+    <a class="brand" href="#">Kelly · Clarity Reset</a>
+    <nav class="nav-links">
+      <a href="#worksheet">2-Page PDF</a>
+      <a href="#ai-prompt">AI Prompt</a>
+      <a href="https://kelly-clariyreset.github.io/90-day-reset/" target="_blank" rel="noopener">90-Day Reset ↗</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn" type="button" onclick="copyPrompt()">Copy Prompt</button>
+      <a class="btn btn-primary" href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">Open PDF</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-eyebrow">One-Evening Life Design · Free Tool</div>
       <h1>More Than One Life</h1>
-      <p class="subtitle">You don't need one right answer today—just space to see more than one way to live.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">
-          Open 2-Page PDF
+      <p class="hero-sub">
+        You don't need one right answer today—just quiet space to sketch three different 5-year lives and test one tiny experiment before making any big leap.
+      </p>
+      <div class="hero-pills">
+        <a class="quick-pill quick-pill-solid" href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">
+          Open 2-Page PDF →
         </a>
-        <a class="btn btn-secondary" href="More_Than_One_Life_Worksheet.pdf" download="More_Than_One_Life_Worksheet.pdf">
-          Download PDF
+        <a class="quick-pill" href="More_Than_One_Life_Worksheet.pdf" download="More_Than_One_Life_Worksheet.pdf">
+          Download Printable PDF
         </a>
-        <button class="btn btn-secondary" type="button" onclick="copyPrompt()">
-          Copy AI Prompt
+        <button class="quick-pill" type="button" onclick="copyPrompt()">
+          Copy AI Prompt (1 Click)
         </button>
       </div>
-    </header>
-
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">1. Printable 2-Page Worksheet (PDF)</h2>
-        <span class="section-note">Inspired by Stanford's Odyssey Plan · Print or fill on iPad</span>
-      </div>
-      <iframe
-        class="pdf-frame"
-        src="More_Than_One_Life_Worksheet.pdf#view=FitH"
-        title="More Than One Life 2-Page Worksheet PDF"
-      ></iframe>
-      <p class="mobile-pdf-hint">
-        On mobile or prefer full-screen?
-        <a href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">Open the PDF directly here →</a>
-      </p>
     </section>
 
-    <section class="section" id="ai-prompt">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">2. Copy &amp; Paste AI Prompt</h2>
-          <p class="section-note">Paste into ChatGPT, Claude, or Gemini and set aside 20–30 quiet minutes.</p>
-        </div>
-        <div>
-          <button class="btn btn-primary" type="button" onclick="copyPrompt()">Copy Prompt</button>
-          <span class="copy-status" id="copyStatus">Copied ✓</span>
-        </div>
+    <section class="lg-section" id="worksheet">
+      <div class="sec-head">
+        <span class="step-badge">01 · Printable Worksheet</span>
+        <a class="btn btn-primary" href="More_Than_One_Life_Worksheet.pdf" download="More_Than_One_Life_Worksheet.pdf">Download PDF ↓</a>
       </div>
-      <div class="prompt-box" id="promptText">You are a calm, perceptive conversational guide combining two perspectives:
+      <h2 class="sec-title">2-Page Odyssey Plan Worksheet</h2>
+      <p class="sec-prompt">Inspired by Stanford's Odyssey Plan. Click either page to open the full-resolution printable PDF (works great printed out or on iPad).</p>
+
+      <div class="sheets-grid">
+        <a class="sheet-card" href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">
+          <img src="page-1.png" alt="More Than One Life Worksheet — Page 1: Three Possibilities" loading="lazy" />
+          <div class="sheet-caption">
+            <span>Page 1 · Three Possibilities</span>
+            <span>Open PDF ↗</span>
+          </div>
+        </a>
+        <a class="sheet-card" href="More_Than_One_Life_Worksheet.pdf" target="_blank" rel="noopener">
+          <img src="page-2.png" alt="More Than One Life Worksheet — Page 2: Compare & One Tiny Life Experiment" loading="lazy" />
+          <div class="sheet-caption">
+            <span>Page 2 · Compare &amp; 2-Hour Test</span>
+            <span>Open PDF ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="lg-section" id="ai-prompt">
+      <div class="sec-head">
+        <span class="step-badge">02 · Guided Reflection</span>
+        <button class="btn btn-primary" type="button" onclick="copyPrompt()">Copy AI Prompt</button>
+      </div>
+      <h2 class="sec-title">Copy &amp; Paste AI Prompt</h2>
+      <p class="sec-prompt">Paste this into ChatGPT, Claude, or Gemini. Set aside 20–30 quiet minutes and answer honestly—one question at a time.</p>
+
+      <div class="prompt-wrap" id="promptText">You are a calm, perceptive conversational guide combining two perspectives:
 
 1. Life Design Guide (inspired by Stanford's Odyssey Plan): You help me zoom out from overthinking "the one right path" and sketch three completely different 5-year lives—grounded in ordinary Tuesdays, real trade-offs, and tiny, low-risk 2-hour experiments rather than dramatic life leaps.
 2. Fresh Eyes Thinking Partner: You do not flatter, cheerlead, or give generic self-help clichés. You listen closely for patterns, hidden contradictions, and what my body reacts to—helping me notice threads across my answers that I couldn't see on my own.
@@ -290,18 +370,25 @@ Step 5 — Final Readout & One Tiny 2-Hour Life Experiment
 Begin now with the verbatim opening line and your very first question.</div>
     </section>
 
-    <footer>
-      <p>Some possibilities exist simply to help you hear yourself. · © kelly.clarityreset · <a href="https://www.youtube.com/@KellyClarityreset" target="_blank" rel="noopener">YouTube</a></p>
+    <footer class="footer">
+      <p class="footer-quote">Some possibilities exist simply to help you hear yourself.</p>
+      <p class="footer-note">
+        © kelly.clarityreset · Free personal use ·
+        <a href="https://www.youtube.com/@KellyClarityreset" target="_blank" rel="noopener">YouTube</a> ·
+        <a href="https://kelly-clariyreset.github.io/90-day-reset/" target="_blank" rel="noopener">90-Day Reset Plan</a>
+      </p>
     </footer>
-  </div>
+  </main>
+
+  <div class="toast" id="toast">Prompt copied to clipboard ✓</div>
 
   <script>
     function copyPrompt() {
       const text = document.getElementById('promptText').innerText;
       navigator.clipboard.writeText(text).then(() => {
-        const el = document.getElementById('copyStatus');
-        el.classList.add('show');
-        setTimeout(() => el.classList.remove('show'), 2200);
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
       });
     }
   </script>
